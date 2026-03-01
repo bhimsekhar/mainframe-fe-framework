@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Mainframe FE Framework — Project Configuration Template
+# Copy to config/<project-name>.yaml and fill in all fields marked with ←
+# Everything else is auto-derived from your RE documentation.
+# ─────────────────────────────────────────────────────────────────────────────
+
+project:
+  name: "myproject"                        # ← Short identifier (no spaces, lowercase)
+  display_name: "My Application"           # ← Human-readable name
+  description: "Brief description"         # ← One sentence
+
+# ── Input: where to find the RE documentation ────────────────────────────────
+source:
+  # Primary: RE framework markdown docs (preferred — use if RE framework was run)
+  re_docs_root: "/path/to/re/docs"         # ← e.g. mainframe_modernization/docs
+
+  # Fallback: raw COBOL source (used only if RE docs absent for an artifact)
+  cobol_root: "/path/to/mainframe/repo"    # ← e.g. aws-mainframe-modernization-carddemo
+
+# ── Output: where to write the generated Java project(s) ─────────────────────
+output:
+  root: "/path/to/output"                  # ← All generated projects land here
+  # Actual subdirectory names are set by /fe-analyze-jobs after structure selection
+
+# ── Target platform ───────────────────────────────────────────────────────────
+target:
+  backend:              "spring-boot"      # spring-boot | quarkus | micronaut
+  java_version:         "21"               # ← 17 | 21
+  spring_boot_version:  "3.3.5"            # ← latest stable
+  db:                   "postgresql"       # postgresql | mysql | oracle
+  db_host:              "localhost"        # ← database host
+  db_port:              5432               # ← database port
+  db_name:              "myproject"        # ← database name
+  db_username:          "postgres"         # ← database username
+  db_password:          "changeme"         # ← database password
+  batch:                "spring-batch"     # spring-batch | aws-glue | azure-data-factory
+  messaging:            "none"             # none | kafka | sqs | rabbitmq | ibm-mq
+  cloud:                "aws"              # aws | azure | gcp | on-premise
+
+# ── Generation options ────────────────────────────────────────────────────────
+generation:
+  parallel_agents:      5                  # reduce if hitting API rate limits
+  chunk_size:           100                # Spring Batch chunk size
+  generate_tests:       true               # generate unit + integration tests
+  test_db:              "testcontainers"   # testcontainers | h2 | mock
+  flyway:               true               # generate Flyway migrations
+  min_quality_score:    80                 # 0-100; file rejected below this
+
+# ── Naming overrides (OPTIONAL) ───────────────────────────────────────────────
+# The framework derives all names automatically from RE doc content.
+# Add entries here ONLY if the auto-derived name is wrong for a specific artifact.
+#
+# overrides:
+#   entity_names:
+#     CVACT01Y: BankAccount                 # override entity name for this copybook
+#   table_names:
+#     CVACT01Y: bank_account               # override table name
+#   job_names:
+#     CBACT04C: monthlyInterestJob         # override Spring Batch job bean name
+#   package_suffix:
+#     CBACT04C: batch.interest             # override sub-package for this program
+overrides:
+  entity_names:   {}
+  table_names:    {}
+  job_names:      {}
+  package_suffix: {}
+
+# ── Written by /fe-analyze-jobs — do not edit manually ───────────────────────
+# generation_plan will be appended here after /fe-analyze-jobs completes.
+# It contains: structure choice, shared_library definition, list of projects.

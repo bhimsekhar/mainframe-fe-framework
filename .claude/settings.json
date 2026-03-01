@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python*)",
+      "Bash(mvn*)",
+      "Bash(mkdir*)",
+      "Bash(ls*)",
+      "Bash(find*)",
+      "Bash(sqlite3*)",
+      "Write",
+      "Edit",
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "deny": []
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/validate_java.sh \"$CLAUDE_TOOL_RESPONSE_PATH\""
+          },
+          {
+            "type": "command",
+            "command": "bash hooks/track_progress.sh \"$CLAUDE_TOOL_RESPONSE_PATH\""
+          }
+        ]
+      }
+    ]
+  }
+}

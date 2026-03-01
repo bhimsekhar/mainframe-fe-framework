@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Mainframe FE Framework — CardDemo Project Configuration
+# Reference implementation: CBACT04C → aws-interest-calc-spring-batch
+# ─────────────────────────────────────────────────────────────────────────────
+
+project:
+  name: "carddemo"
+  display_name: "AWS CardDemo"
+  description: "AWS Mainframe Modernization CardDemo application — batch processing"
+
+source:
+  re_docs_root: "C:/Users/bhims/mainframe_modernization/docs"
+  cobol_root:   "C:/Users/bhims/aws-mainframe-modernization-carddemo"
+
+output:
+  root: "C:/Users/bhims"
+
+target:
+  backend:              "spring-boot"
+  java_version:         "21"
+  spring_boot_version:  "3.3.5"
+  db:                   "postgresql"
+  db_host:              "localhost"
+  db_port:              5432
+  db_name:              "carddemo"
+  db_username:          "postgres"
+  db_password:          "Tata@123"
+  batch:                "spring-batch"
+  messaging:            "none"
+  cloud:                "aws"
+
+generation:
+  parallel_agents:      5
+  chunk_size:           100
+  generate_tests:       true
+  test_db:              "testcontainers"
+  flyway:               true
+  min_quality_score:    80
+
+overrides:
+  entity_names:   {}
+  table_names:    {}
+  job_names:
+    CBACT04C: interestCalcJob
+  package_suffix: {}
+
+# ── Written by /fe-analyze-jobs ───────────────────────────────────────────────
+# generation_plan is appended after user selects project structure.

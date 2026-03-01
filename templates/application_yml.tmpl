@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://{{DB_HOST}}:{{DB_PORT}}/{{DB_NAME}}
+    username: {{DB_USERNAME}}
+    password: {{DB_PASSWORD}}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none          # Flyway manages schema; Hibernate must not alter it
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  batch:
+    job:
+      enabled: false          # Jobs launched manually via CommandLineRunner
+    jdbc:
+      initialize-schema: always   # auto-create Spring Batch meta-tables
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+logging:
+  level:
+    {{PACKAGE_BASE}}: INFO
+    org.springframework.batch: INFO
